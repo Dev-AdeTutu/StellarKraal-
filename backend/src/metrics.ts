@@ -259,3 +259,38 @@ export async function timeContractRpc<T>(method: string, fn: () => Promise<T>): 
     throw err;
   }
 }
+
+// ── In-memory LRU cache metrics ───────────────────────────────────────────────
+
+/**
+ * Total number of in-memory cache lookups that resulted in a hit.
+ * Labels: cache (responseCache, appraisalCache, twapCache)
+ */
+export const cacheHitsTotal = new Counter({
+  name: "cache_hits_total",
+  help: "Total number of in-memory cache hits",
+  labelNames: ["cache"] as const,
+  registers: [registry],
+});
+
+/**
+ * Total number of in-memory cache lookups that resulted in a miss.
+ * Labels: cache (responseCache, appraisalCache, twapCache)
+ */
+export const cacheMissesTotal = new Counter({
+  name: "cache_misses_total",
+  help: "Total number of in-memory cache misses",
+  labelNames: ["cache"] as const,
+  registers: [registry],
+});
+
+/**
+ * Total number of entries evicted from in-memory caches (LRU or TTL expiry).
+ * Labels: cache (responseCache, appraisalCache, twapCache)
+ */
+export const cacheEvictionsTotal = new Counter({
+  name: "cache_evictions_total",
+  help: "Total number of in-memory cache evictions",
+  labelNames: ["cache"] as const,
+  registers: [registry],
+});
